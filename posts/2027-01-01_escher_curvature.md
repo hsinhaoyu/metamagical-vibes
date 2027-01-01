@@ -1,15 +1,85 @@
-title: Escher on a Changing Curvature
+title: From Sphere to Saddle
 date: 2027-01-01 12:00
 tags: mathematics, geometry, art
-summary: A tiling that starts on a sphere, flattens out, and ends in hyperbolic space.
+summary: In Escher's Metamorphosis prints, the pattern changes. Here, the geometry does.
 ---
 
-This is my attempt to make an Escher-like image in which the curvature of space itself changes. From left to right, the Gaussian curvature goes continuously from 1 (a sphere), through 0 (a flat plane), to −1 (hyperbolic space).
+M. C. Escher was fascinated by non-Euclidean geometry. He drew one motif, interlocking angels and devils, on three kinds of surface: a flat plane, a sphere, and the hyperbolic plane, in *Circle Limit IV* (1960).
 
-![Three long strips tiled with bats and angels, lizards, and fish. The creatures are large on the left and become small and crowded on the right.](/images/curvature-strip-creatures.webp "Three tilings, each on a strip whose curvature α falls from 1 to −1.")
+I thought it would be cool to show a single pattern on a surface whose Gaussian curvature changes continuously. The idea came from Escher's *Metamorphosis* woodcuts, long strips in which one pattern gradually morphs into another. In my version, the pattern stays the same. It's the geometry that changes.
 
-The idea is easier to see with plain triangles. On the sphere, 10 triangles meet at a point; on the flat sheet, 12; on the saddle, 14. The strip has to get from one to the next along the way.
+![Three long strips tiled with bats and angels, lizards, and fish. The creatures are large on the left and become small and crowded on the right.](/images/curvature-strip-creatures.webp "Three Escher-like patterns. The curvature α goes from 1 on the left (a sphere), through 0 (a flat plane), to −1 on the right (the hyperbolic plane).")
 
-![A strip tiled with triangles, above a tiled sphere, a tiled flat sheet and a tiled saddle.](/images/curvature-strip-triangles.webp "The same strip with triangles, and the three surfaces it passes through.")
+Plain triangles show what is going on. On the sphere, 10 triangles meet at a point. On the flat sheet there are 12, and on the saddle 14.
 
-The details are best seen at full size: [creatures](/images/curvature-strip-creatures.webp), [triangles](/images/curvature-strip-triangles.webp). I will write about how the images were made in a later update.
+![A strip tiled with triangles, above a tiled sphere, a tiled flat sheet and a tiled saddle.](/images/curvature-strip-triangles.webp "The same idea with triangles, and the three surfaces the strip passes through.")
+
+Other patterns work too. In the honeycomb, for example, most cells have 5 sides on the left, 6 in the middle, and 7 on the right.
+
+![Five strips, one above the other: a checkerboard, a honeycomb, plain triangles, triangles mixed with polygons, and wheels of triangles. Each goes from red on the left, through black, to blue on the right.](/images/curvature-strip-tilings.webp "Five simple patterns on the same kind of strip.")
+
+The details are best seen at full size: [creatures](/images/curvature-strip-creatures.webp), [triangles](/images/curvature-strip-triangles.webp), [five patterns](/images/curvature-strip-tilings.webp).
+
+## How can you tell?
+
+At first glance, these are just complicated patterns. How do you know that the geometry is really different from one end to the other?
+
+Count the triangles in a wheel. The corners that meet at the center always share 360°, so the more triangles there are, the sharper each one has to be. With 12 triangles, each corner is 30°. With 10 it is 36°, and with 14 it is about 26°.
+
+The other two corners hardly change. They stay close to 60° and 90°. So the number of triangles in the wheel decides what the three angles add up to. With 12, the sum is 30° + 60° + 90° = 180°, just as we learned in school. But that rule only holds on a flat surface. With 10 triangles the sum is about 186°, which is only possible on something like a sphere. With 14 it is about 176°, which takes a saddle.
+
+![Three triangles, each shown inside its tiling and then enlarged. Near the red end the angles are 45°, 60° and 90°. In the flat middle they are 30°, 60° and 90°. Near the blue end they are 22.5°, 60° and 90°.](/images/curvature-strip-corners.webp "The numbers in the circles count the triangles that meet at each corner. The angles add up to 195° on the sphere, 180° on the flat sheet, and 172.5° on the saddle.")
+
+Figure 4 shows the same thing with wheels of 8, 12 and 16, where the difference is easier to see.
+
+The white lines in the fish strip are another clue. Each one is very nearly a straight path on the surface, like the path of an ant that never turns left or right. On paper, two straight lines can cross only once. On the left, follow the line through the red fish and the one through the blue fish. They cross, drift apart, and then cross again, just as two great circles do on a globe. In the middle, lines in the same direction run side by side. On the right, they bend away from each other.
+
+## A bit of history
+
+The flat part is ancient. Euclid wrote down its rules around 300 BC. The sphere came a bit later. Greek astronomers needed it to map the sky, and around 100 AD [Menelaus](https://en.wikipedia.org/wiki/Menelaus_of_Alexandria) wrote a book about triangles on a sphere, whose angles add up to more than 180°.
+
+The saddle is the most interesting part, because it took another 1,700 years. One of Euclid's rules says that through a point next to a line, there is exactly one parallel line. For centuries people tried to prove it from the other rules, and failed.
+
+Gauss realized that you could drop the rule and still get a perfectly good [geometry](https://en.wikipedia.org/wiki/Hyperbolic_geometry). He told a few friends but never published it, because he was afraid of the uproar. The first to publish was [Nikolai Lobachevsky](https://en.wikipedia.org/wiki/Nikolai_Lobachevsky), in 1829, in a local journal in Kazan, Russia. [János Bolyai](https://en.wikipedia.org/wiki/J%C3%A1nos_Bolyai), a young Hungarian, found the same geometry on his own and published it in 1832. Hardly anyone noticed.
+
+Gauss also gave us the α in my strips. In 1827 [he showed](https://en.wikipedia.org/wiki/Theorema_Egregium) that you can find the curvature of a surface just by measuring distances on it, without ever looking at it from outside. But it wasn't until 1868 that [Eugenio Beltrami](https://en.wikipedia.org/wiki/Eugenio_Beltrami) connected the two ideas: Lobachevsky's strange geometry is what you get on a surface with constant negative curvature, one that is [saddle-shaped everywhere](https://en.wikipedia.org/wiki/Pseudosphere).
+
+## How it works
+
+I didn't write the program myself, but I found the AI's solution very interesting. It never decides in advance how many triangles should meet at a point. The geometry decides.
+
+It starts with a rule for measuring distance. Let *x* be the position along the center line of the strip, and *y* the distance from that line. The length *ds* of a small step is given by
+
+```math
+ds^2 = dy^2 + G^2\,dx^2,
+\qquad
+G = \begin{cases}
+\cos(\sqrt{\alpha}\,y) & \alpha > 0 \\
+1 & \alpha = 0 \\
+\cosh(\sqrt{-\alpha}\,y) & \alpha < 0.
+\end{cases}
+```
+
+These are the familiar metrics of the sphere, the plane and the hyperbolic plane. The trick is to let α fall steadily from 1 to −1 along *x*, which joins all three into one surface.
+
+Next, the program scatters dots on this surface, mostly at random, and pushes them apart until each has about the same area around it. Joining neighboring dots gives a net of triangles. A dot typically has 5 neighbors near the sphere end, 6 where the surface is flat, and 7 near the hyperbolic end, because there is more room around a point as the curvature falls. Cutting each triangle into six smaller ones doubles those numbers to the 10, 12 and 14 in Figure 2. A second optimization then nudges the corners to make the lines as straight as possible.
+
+The creatures are built on nets made the same way. Each motif is drawn once, then bent to fit every tile. The bats and angels need four-sided tiles, so their net takes an extra step that merges the triangles in pairs.
+
+Finally, the surface is flattened onto the page with a conformal map, which keeps angles true but not sizes. That is why the creatures on the right look so small near the edges. On the surface itself, they are about as big as the ones in the middle.
+
+## The view from outside
+
+So far, everything in this post could be worked out by an ant living on the strip. It can measure distances and angles, count triangles, and walk in straight lines, without ever knowing that there is an outside. This is called *intrinsic* geometry.
+
+We can also ask how the surface sits in the 3D space around it. That is *extrinsic* geometry, and it's a different question. Roll a sheet of paper into a tube. To us it looks completely different, but the ant notices nothing. No distance along the paper has changed, and the angles of a triangle drawn on it still add up to 180°.
+
+So what does my strip look like from outside?
+
+![A checkered ribbon in space. The red end curls into a ball, the dark middle is a smooth band, and the blue end folds into large ruffles.](/images/curvature-strip-3d.webp "The whole strip of triangles as a surface in 3D space. The sphere end is red and the hyperbolic end is blue.")
+
+To make this, the program started with a nearly flat sheet, built from a fine mesh. It slowly changed the length of every edge in the mesh to match the metric above, and let the sheet bend freely. Nobody told it to curl or ruffle. At the red end, the edges of the strip are shorter than its center line, which pulls it into a ball. At the blue end they are about 9 times as long, and the only way to fit in that much edge is to ruffle, like a lettuce leaf.
+
+Nothing is flattened onto a page here, so the sizes are true as well as the angles. The tiny triangles on the right of the flat strip are back to their normal size.
+
+This is not the only possible shape. A different start would give different ruffles, but all the distances would be the same. The ant couldn't tell.
