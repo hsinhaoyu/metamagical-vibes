@@ -7,4 +7,4 @@ I use AI extensively here, but I aim not to make slop. Although I don't write ev
 
 This blog is built with [Haunt](https://dthompson.us/projects/haunt.html), a static site generator written in Guile Scheme. The look of the site is inspired by the [online edition](https://sarabander.github.io/sicp/) of *Structure and Interpretation of Computer Programs*.
 
-I am Hsin-Hao Yu. You can find out more about me on [my professional site](https://www.hhyu.org), or write to me at hsinhaohh.yu at gmail.com. Questions, corrections and ideas are welcome.
+You can find out more about me on [my professional site](https://www.hhyu.org), follow me on Mastodon at [@hhyu@mastodon.social](https://mastodon.social/@hhyu), or write to me at hsinhaohh.yu at gmail.com.
