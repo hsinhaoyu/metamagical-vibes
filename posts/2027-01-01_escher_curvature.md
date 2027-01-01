@@ -22,7 +22,7 @@ Plain triangles show what is going on. On the sphere, 10 triangles meet at a poi
 
 Other patterns work too. In the honeycomb, for example, most cells have 5 sides on the left, 6 in the middle, and 7 on the right.
 
-![Five strips, one above the other: a checkerboard, a honeycomb, plain triangles, triangles mixed with polygons, and wheels of triangles. Each goes from red on the left, through black, to blue on the right.](/images/curvature-strip-tilings.webp#wide "Five simple patterns on the same kind of strip.")
+![Five strips, one above the other: a checkerboard, a honeycomb, plain triangles, triangles mixed with polygons, and wheels of triangles. Each goes from red on the left, through black, to blue on the right.](/images/curvature-strip-tilings.webp "Five simple patterns on the same kind of strip.")
 
 ## How can you tell?
 

@@ -50,6 +50,29 @@ image-alt: A cat.    (optional: describes that picture)
 Text in Markdown.
 ```
 
+### Before publishing: the sharing picture
+
+Social networks show a picture with a shared link only if the post names one.
+It is not picked up from the figures, so for every new post:
+
+1. Make a 1200 x 630 JPEG. This fits a figure onto the page's background colour:
+
+       magick figure.png -resize 1200x630 -background '#f8f8f8' -gravity center \
+         -extent 1200x630 -strip -depth 8 -quality 88 assets/images/my-post-share.jpg
+
+   Very wide figures come out tiny; crop them first.
+2. Add these lines to the top of the post:
+
+       summary: One line, shown as the description in the preview.
+       image: /images/my-post-share.jpg
+       image-alt: What the picture shows.
+
+3. After deploying, check the link with https://www.linkedin.com/post-inspector/
+   or https://developers.facebook.com/tools/debug/. This also refreshes an old
+   preview. The theme writes the Open Graph tags (`og:image` and so on) itself.
+
+### Features
+
 - **Drafts**: a post marked `draft: yes` is left out of the home page, tags and
   feeds, and gets no page. Delete the line to publish it. To preview drafts, run
   `HAUNT_DRAFTS=1 haunt serve --watch`, then `haunt build` again before publishing.
