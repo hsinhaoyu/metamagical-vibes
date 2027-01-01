@@ -64,7 +64,7 @@ G = \begin{cases}
 \end{cases}
 ```
 
-These are the familiar metrics of the sphere, the plane and the hyperbolic plane. The trick is to let α fall steadily from 1 to −1 along *x*, which joins all three into one surface.
+These are the familiar metrics of the sphere, the plane and the hyperbolic plane. (The appendix explains where they come from.) The trick is to let α fall steadily from 1 to −1 along *x*, which joins all three into one surface.
 
 Next, the program scatters dots on this surface, mostly at random, and pushes them apart until each has about the same area around it. Joining neighboring dots gives a net of triangles. A dot typically has 5 neighbors near the sphere end, 6 where the surface is flat, and 7 near the hyperbolic end, because there is more room around a point as the curvature falls. Cutting each triangle into six smaller ones doubles those numbers to the 10, 12 and 14 in Figure 3. A second optimization then nudges the corners to make the lines as straight as possible.
 
