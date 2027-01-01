@@ -45,11 +45,12 @@
 ;;; Settings
 
 (define-record-type <sicp-theme>
-  (make-sicp-theme tagline author intro nav footer post-prefix me)
+  (make-sicp-theme tagline author intro nav footer post-prefix me analytics)
   sicp-theme?
   (tagline     theme-tagline)
   (author      theme-author)
   (me          theme-me)           ; your profile elsewhere, for rel="me"
+  (analytics   theme-analytics)    ; Google Analytics ID, or #f
   (intro       theme-intro)          ; list of SXML nodes, or '()
   (nav         theme-nav)            ; ((label . url) ...)
   (footer      theme-footer)         ; list of SXML nodes
@@ -59,6 +60,7 @@
                      (tagline #f)
                      (author #f)
                      (me #f)
+                     (analytics #f)
                      (intro '())
                      (nav '(("Posts" . "/")
                             ("Tags"  . "/tags.html")
@@ -66,7 +68,7 @@
                             ("Feed"  . "/feed.xml")))
                      (footer '("Built with " (a (@ (href "https://dthompson.us/projects/haunt.html")) "Haunt")))
                      (post-prefix "posts"))
-  (make-sicp-theme tagline author intro nav footer post-prefix me))
+  (make-sicp-theme tagline author intro nav footer post-prefix me analytics))
 
 
 ;;; SXML helpers
@@ -407,6 +409,11 @@ PATH and IMAGE are addresses within the site, like \"/images/x.jpg\"."
       (link (@ (rel "alternate") (type "application/atom+xml")
                (title ,(site-title site)) (href "/feed.xml")))
       (script (@ (src "/js/footnotes.js") (defer "defer")) "")
+      ,@(if (theme-analytics cfg)
+            `((script (@ (src "/js/analytics.js") (defer "defer")
+                         (data-id ,(theme-analytics cfg))
+                         (data-host ,(site-domain site))) ""))
+            '())
       ,@(if (has-math? body)            ; only pages with formulas load KaTeX
             '((link (@ (rel "stylesheet") (href "/katex/katex.min.css")))
               (script (@ (src "/katex/katex.min.js") (defer "defer")) "")
