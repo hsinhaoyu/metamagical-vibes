@@ -61,4 +61,6 @@ Text in Markdown.
   (by KaTeX, served from the site and loaded only on pages that need it).
 - **Figures**: an image alone in its paragraph,
   `![description](/images/x.svg "The caption.")`, becomes a numbered figure.
+  Add `#small` to the address (`/images/x.svg#small`) to show it smaller, or `#wide`
+  to let it run past the text column (on a phone it then scrolls sideways).
 - Quotes and `--` / `---` are turned into curly quotes and dashes (not in code).

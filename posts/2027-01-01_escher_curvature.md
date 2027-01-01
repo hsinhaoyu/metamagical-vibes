@@ -6,19 +6,21 @@ summary: In Escher's Metamorphosis prints, the pattern changes. Here, the geomet
 
 M. C. Escher was fascinated by non-Euclidean geometry. He drew one motif, interlocking angels and devils, on three kinds of surface: a flat plane, a sphere, and the hyperbolic plane, in *Circle Limit IV* (1960).
 
-I thought it would be cool to show a single pattern on a surface whose Gaussian curvature changes continuously. The idea came from Escher's *Metamorphosis* woodcuts, long strips in which one pattern gradually morphs into another. In my version, the pattern stays the same. It's the geometry that changes.
+I thought it would be cool to show a single pattern on a surface whose Gaussian curvature changes continuously. The idea came from Escher's *Metamorphosis* woodcuts ([I](https://en.wikipedia.org/wiki/Metamorphosis_I), [II](https://en.wikipedia.org/wiki/Metamorphosis_II), [III](https://en.wikipedia.org/wiki/Metamorphosis_III)), long strips in which one pattern gradually morphs into another. In my version, the pattern stays the same. It's the geometry that changes.
 
-![Three long strips tiled with bats and angels, lizards, and fish. The creatures are large on the left and become small and crowded on the right.](/images/curvature-strip-creatures.webp "Three Escher-like patterns. The curvature α goes from 1 on the left (a sphere), through 0 (a flat plane), to −1 on the right (the hyperbolic plane).")
+![Three long strips tiled with bats and angels, lizards, and fish. The creatures are large on the left and become small and crowded on the right.](/images/curvature-strip-creatures.webp#wide "Three Escher-like patterns. The curvature α goes from 1 on the left (a sphere), through 0 (a flat plane), to −1 on the right (the hyperbolic plane).")
+
+Here they are up close. The fish with the white lines are a nod to Escher's [*Circle Limit III*](https://en.wikipedia.org/wiki/Circle_Limit_III).
+
+![Nine close-ups in a grid. Bats and angels, lizards, and fish, each shown at the sphere end, in the flat middle and at the hyperbolic end.](/images/curvature-strip-closeups.webp "Close-ups of the three strips, all at the same magnification.")
 
 Plain triangles show what is going on. On the sphere, 10 triangles meet at a point. On the flat sheet there are 12, and on the saddle 14.
 
-![A strip tiled with triangles, above a tiled sphere, a tiled flat sheet and a tiled saddle.](/images/curvature-strip-triangles.webp "The same idea with triangles, and the three surfaces the strip passes through.")
+![A strip tiled with triangles, above a tiled sphere, a tiled flat sheet and a tiled saddle.](/images/curvature-strip-triangles.webp#wide "The same idea with triangles, and the three surfaces the strip passes through.")
 
 Other patterns work too. In the honeycomb, for example, most cells have 5 sides on the left, 6 in the middle, and 7 on the right.
 
-![Five strips, one above the other: a checkerboard, a honeycomb, plain triangles, triangles mixed with polygons, and wheels of triangles. Each goes from red on the left, through black, to blue on the right.](/images/curvature-strip-tilings.webp "Five simple patterns on the same kind of strip.")
-
-The details are best seen at full size: [creatures](/images/curvature-strip-creatures.webp), [triangles](/images/curvature-strip-triangles.webp), [five patterns](/images/curvature-strip-tilings.webp).
+![Five strips, one above the other: a checkerboard, a honeycomb, plain triangles, triangles mixed with polygons, and wheels of triangles. Each goes from red on the left, through black, to blue on the right.](/images/curvature-strip-tilings.webp#wide "Five simple patterns on the same kind of strip.")
 
 ## How can you tell?
 
@@ -28,9 +30,9 @@ Count the triangles in a wheel. The corners that meet at the center always share
 
 The other two corners hardly change. They stay close to 60° and 90°. So the number of triangles in the wheel decides what the three angles add up to. With 12, the sum is 30° + 60° + 90° = 180°, just as we learned in school. But that rule only holds on a flat surface. With 10 triangles the sum is about 186°, which is only possible on something like a sphere. With 14 it is about 176°, which takes a saddle.
 
-![Three triangles, each shown inside its tiling and then enlarged. Near the red end the angles are 45°, 60° and 90°. In the flat middle they are 30°, 60° and 90°. Near the blue end they are 22.5°, 60° and 90°.](/images/curvature-strip-corners.webp "The numbers in the circles count the triangles that meet at each corner. The angles add up to 195° on the sphere, 180° on the flat sheet, and 172.5° on the saddle.")
+![Three triangles, each shown inside its tiling and then enlarged. Near the red end the angles are 45°, 60° and 90°. In the flat middle they are 30°, 60° and 90°. Near the blue end they are 22.5°, 60° and 90°.](/images/curvature-strip-corners.webp#small "The numbers in the circles count the triangles that meet at each corner. The angles add up to 195° on the sphere, 180° on the flat sheet, and 172.5° on the saddle.")
 
-Figure 4 shows the same thing with wheels of 8, 12 and 16, where the difference is easier to see.
+Figure 5 shows the same thing with wheels of 8, 12 and 16, where the difference is easier to see.
 
 The white lines in the fish strip are another clue. Each one is very nearly a straight path on the surface, like the path of an ant that never turns left or right. On paper, two straight lines can cross only once. On the left, follow the line through the red fish and the one through the blue fish. They cross, drift apart, and then cross again, just as two great circles do on a globe. In the middle, lines in the same direction run side by side. On the right, they bend away from each other.
 
@@ -62,7 +64,7 @@ G = \begin{cases}
 
 These are the familiar metrics of the sphere, the plane and the hyperbolic plane. The trick is to let α fall steadily from 1 to −1 along *x*, which joins all three into one surface.
 
-Next, the program scatters dots on this surface, mostly at random, and pushes them apart until each has about the same area around it. Joining neighboring dots gives a net of triangles. A dot typically has 5 neighbors near the sphere end, 6 where the surface is flat, and 7 near the hyperbolic end, because there is more room around a point as the curvature falls. Cutting each triangle into six smaller ones doubles those numbers to the 10, 12 and 14 in Figure 2. A second optimization then nudges the corners to make the lines as straight as possible.
+Next, the program scatters dots on this surface, mostly at random, and pushes them apart until each has about the same area around it. Joining neighboring dots gives a net of triangles. A dot typically has 5 neighbors near the sphere end, 6 where the surface is flat, and 7 near the hyperbolic end, because there is more room around a point as the curvature falls. Cutting each triangle into six smaller ones doubles those numbers to the 10, 12 and 14 in Figure 3. A second optimization then nudges the corners to make the lines as straight as possible.
 
 The creatures are built on nets made the same way. Each motif is drawn once, then bent to fit every tile. The bats and angels need four-sided tiles, so their net takes an extra step that merges the triangles in pairs.
 

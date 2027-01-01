@@ -189,6 +189,10 @@ figcaption { display: table; margin: 1em auto 0; padding: 0 1.5em; font-size: 0.
 }
 .post-body figure img { width: 100%; mix-blend-mode: multiply; } /* white backgrounds blend into the page */
 
+/* ![...](/images/x.webp#small "...") shows a figure smaller; #wide lets it run past the text column */
+.post-body figure img[src$="#small"] { width: 62%; }
+.post-body figure img[src$="#wide"] { --w: min(94vw, 1500px); width: var(--w); max-width: none; margin-left: calc(50% - var(--w) / 2); }
+
 /* ```math blocks; without JavaScript they show their TeX source */
 .math { margin: 1.2em 0; overflow-x: auto; overflow-y: hidden; }
 .math .katex { font-size: 1.05em; }
@@ -198,6 +202,16 @@ figcaption { display: table; margin: 1em auto 0; padding: 0 1.5em; font-size: 0.
 @media (max-width: 720px) {
   .post-body table { display: block; overflow-x: auto; }
   .post-body figure img { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); }
+  .post-body figure img[src$="#small"] { width: 100%; margin-left: 0; }
+
+  /* a wide figure scrolls sideways, under a caption that stays put */
+  .post-body figure:has(img[src$="#wide"]) { width: 100vw; margin-left: calc(50% - 50vw); overflow-x: auto; text-align: left; }
+  .post-body figure img[src$="#wide"] { width: 250vw; margin-left: 0; }
+  .post-body figure:has(img[src$="#wide"])::before {
+    content: "Swipe to see the whole strip \2192"; position: sticky; left: 6vw;
+    font-family: var(--sans); font-size: 0.85rem; color: var(--link);
+  }
+  .post-body figure:has(img[src$="#wide"]) figcaption { display: block; box-sizing: border-box; width: 100vw; position: sticky; left: 0; padding: 0 calc(6vw + 1.5em); }
 }
 
 /* the note at the top of a post in a series */
