@@ -87,3 +87,45 @@ To make this, the program started with a nearly flat sheet, built from a fine me
 Nothing is flattened onto a page here, so the sizes are true as well as the angles. The tiny triangles on the right of the flat strip are back to their normal size.
 
 This is not the only possible shape. A different start would give different ruffles, but all the distances would be the same. The ant couldn't tell.
+
+## Appendix: where the metric comes from
+
+The formula for *ds* above may look like it came out of nowhere. It's actually what is left of Gauss's general formula once you pick good coordinates and say what curvature you want.
+
+Gauss's formula works for any surface, with any coordinates *x* and *y*:
+
+```math
+ds^2 = A\,dx^2 + 2B\,dx\,dy + C\,dy^2
+```
+
+*A*, *B* and *C* can change from point to point. (Gauss called them *E*, *F* and *G*, but I'm using *G* for something else.)
+
+Now choose the coordinates to fit a strip. Draw a straight center line, and let *x* be the distance along it. From every point on the line, send an ant straight out at a right angle, and let *y* be the distance it has walked. Since *y* is a true distance, *C* = 1. Gauss also proved that the ants' paths stay perpendicular to the lines of constant *y*, however far they walk, so *B* = 0. Only *A* is left. Write it as *G*², and you get
+
+```math
+ds^2 = dy^2 + G^2\,dx^2.
+```
+
+*G* has a simple meaning. Two ants that start a tiny distance *dx* apart are *G dx* apart after walking a distance *y*.
+
+Next comes the curvature. Gauss's theorem says that it can be worked out from the metric alone. In general the formula is a monster, but for this metric it's very short:
+
+```math
+\text{curvature} = -\frac{1}{G}\,\frac{\partial^2 G}{\partial y^2}
+```
+
+We want the curvature to be α, so
+
+```math
+\frac{\partial^2 G}{\partial y^2} = -\alpha\,G.
+```
+
+On the center line, *G* = 1, because *x* is a true distance there. The slope of *G* is 0, because the center line is straight. That is all we need to solve the equation:
+
+- When α is positive, *G* is a cosine. The ants get closer together, like meridians leaving the equator.
+- When α is 0, *G* stays 1. The ants stay side by side, and the metric is just Pythagoras.
+- When α is negative, *G* is a cosh. The ants drift apart, faster and faster.
+
+These are the three cases in the formula.
+
+The best part is that the equation only involves changes along *y*. Each ant solves its own equation and doesn't care what α is for the others. So α can be different at every *x*, and the solution still works. That is why the trick of letting α fall along the strip is allowed. The curvature at every point is exactly the α we asked for, not an approximation.
