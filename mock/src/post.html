@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed Points, the Long Way Round — The Wizard Book Notes</title>
+<link rel="preload" href="fonts/libertinus-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libertinus-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/sicp.css">
+<script src="js/footnotes.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="site-title" href="index.html"><span class="lambda">λ</span>The Wizard Book Notes</a>
+  <nav>
+    <a href="index.html">Contents</a>
+    <a href="index.html#Index">Index</a>
+    <a href="about.html">About</a>
+    <a href="#">Feed</a>
+  </nav>
+</header>
+
+<main>
+
+<nav class="header">
+<p>Next: <a href="#" rel="next">2.4</a>, Prev: <a href="#" rel="prev">2.2</a>, Up: <a href="index.html" rel="up">2026</a> &nbsp; [<a href="index.html">Contents</a>]</p>
+</nav>
+
+<article>
+
+<h3 class="section"><span class="secnum">2.3</span><span class="sectitle">Fixed Points, the Long Way Round</span></h3>
+
+<p class="post-meta"><time datetime="2026-12-20">20 December 2026</time><span class="sep">·</span><a href="#">scheme</a>, <a href="#">numerics</a>, <a href="#">abstraction</a></p>
+
+<blockquote class="epigraph">
+<p><em>If you only have a hammer, at least make sure it is a general-purpose hammer.</em></p>
+<p class="attribution">Overheard in a lab, ca. 1985</p>
+</blockquote>
+
+<div class="lead">
+<p>Every few months I rediscover the same small idea and feel clever about it all over again: a great many numerical procedures are really one procedure wearing different hats. Square roots, cube roots, the golden ratio, the solution of <var>cos y</var> = <var>y</var> — each of them is a <em>fixed point</em> of some function, and once we can find fixed points in general we can find all of these in particular. This post walks through that idea slowly, in Scheme, with the aim of showing how far a single well-chosen abstraction can carry us.</p>
+</div>
+
+<p>A number <var>x</var> is a fixed point of a function <var>f</var> if <var>f</var>(<var>x</var>) = <var>x</var>. For some functions we can locate a fixed point by starting with a guess and applying <var>f</var> repeatedly,</p>
+
+<p style="text-align:center"><var>f</var>(<var>x</var>), &nbsp;<var>f</var>(<var>f</var>(<var>x</var>)), &nbsp;<var>f</var>(<var>f</var>(<var>f</var>(<var>x</var>))), &nbsp;…,</p>
+
+<p>until the value stops changing appreciably.<a class="footnote_link" id="DOCF1" href="#FOOT1"><sup>1</sup></a></p>
+
+<h4 class="subsection"><span class="secnum">2.3.1</span><span class="sectitle">A general procedure</span></h4>
+
+<p>We can capture the method directly. The procedure <code>fixed-point</code> takes a function and an initial guess, and keeps applying the function until two successive values are within some <code>tolerance</code> of each other:</p>
+
+<pre class="scheme">
+(define tolerance 0.00001)
+
+(define (fixed-point f first-guess)
+  (define (close-enough? v1 v2)
+    (&lt; (abs (- v1 v2)) tolerance))
+  (define (try guess)
+    (let ((next (f guess)))
+      (if (close-enough? guess next)
+          next
+          (try next))))
+  (try first-guess))
+</pre>
+
+<p>Notice that <code>try</code> calls itself in tail position, so although it is written recursively, it describes an <em>iterative</em> process: the interpreter needs no more space on the hundredth guess than on the first. Let us try it on the cosine function, starting from 1:</p>
+
+<pre class="scheme">
+(fixed-point cos 1.0)
+=> .7390822985224023
+</pre>
+
+<p>and on the solution to <var>y</var> = sin <var>y</var> + cos <var>y</var>:</p>
+
+<pre class="scheme">
+(fixed-point (lambda (y) (+ (sin y) (cos y)))
+             1.0)
+=> 1.2587315962971173
+</pre>
+
+<figure>
+<svg viewBox="0 0 520 170" width="520" height="170" role="img" aria-label="Successive guesses for the fixed point of cos, oscillating and converging toward 0.739">
+  <g font-family="Libertinus Sans, sans-serif" font-size="16" fill="#606060">
+    <line x1="30" y1="120" x2="500" y2="120" stroke="#989898" stroke-width="1"/>
+    <g stroke="#989898">
+      <line x1="30"  y1="116" x2="30"  y2="124"/>
+      <line x1="265" y1="116" x2="265" y2="124"/>
+      <line x1="500" y1="116" x2="500" y2="124"/>
+    </g>
+    <text x="30"  y="142" text-anchor="middle">0.5</text>
+    <text x="265" y="142" text-anchor="middle">0.75</text>
+    <text x="500" y="142" text-anchor="middle">1.0</text>
+    <g fill="none" stroke="#9090c0" stroke-width="1.3">
+      <path d="M500,120 C500,40 68,40 68,120"/>
+      <path d="M68,120 C68,60 366,60 366,120"/>
+      <path d="M366,120 C366,80 175,80 175,120"/>
+      <path d="M175,120 C175,96 306,96 306,120"/>
+      <path d="M306,120 C306,106 219,106 219,120"/>
+    </g>
+    <g fill="#9090c0">
+      <circle cx="500" cy="120" r="3.5"/><circle cx="68" cy="120" r="3.5"/><circle cx="366" cy="120" r="3.5"/><circle cx="175" cy="120" r="3.5"/><circle cx="306" cy="120" r="3.5"/><circle cx="219" cy="120" r="3.5"/>
+    </g>
+    <circle cx="255" cy="120" r="5" fill="none" stroke="#804040" stroke-width="1.4"/>
+    <text x="255" y="160" text-anchor="middle" fill="#804040" font-style="italic" font-family="Libertinus Serif, serif">x* ≈ 0.739</text>
+  </g>
+</svg>
+<figcaption><p><strong>Figure 2.3:</strong> Successive guesses of <code>(fixed-point cos 1.0)</code> overshoot on alternate sides of the answer, closing in from both directions.</p></figcaption>
+</figure>
+
+<h4 class="subsection"><span class="secnum">2.3.2</span><span class="sectitle">When the guesses won’t settle</span></h4>
+
+<p>The method is not foolproof. Suppose we want <span class="nolinebreak">√<var>x</var></span>. That is a number <var>y</var> with <var>y</var>² = <var>x</var>, or equivalently <var>y</var> = <var>x</var>/<var>y</var>, so the square root is a fixed point of <var>y</var> ↦ <var>x</var>/<var>y</var>. The obvious attempt,</p>
+
+<pre class="scheme">
+(define (sqrt x)
+  (fixed-point (lambda (y) (/ x y))
+               1.0))
+</pre>
+
+<p>does not converge. An initial guess <var>y</var><sub>1</sub> gives <var>y</var><sub>2</sub> = <var>x</var>/<var>y</var><sub>1</sub>, and then <var>y</var><sub>3</sub> = <var>x</var>/<var>y</var><sub>2</sub> = <var>y</var><sub>1</sub>: the guesses swing back and forth forever, never closer than they started.</p>
+
+<p>The cure is to stop them swinging so far. Since the answer always lies between <var>y</var> and <var>x</var>/<var>y</var>, we may as well take their average as our next guess. This trick is called <em>average damping</em>, and it is worth naming, because it is itself just a procedure that transforms procedures:</p>
+
+<pre class="scheme">
+(define (average a b) (/ (+ a b) 2))
+
+;; average-damp : (number -> number) -> (number -> number)
+(define (average-damp f)
+  (lambda (x) (average x (f x))))
+
+(define (sqrt x)
+  (fixed-point (average-damp (lambda (y) (/ x y)))
+               1.0))
+</pre>
+
+<pre class="scheme">
+(sqrt 2)
+=> 1.4142135623746899
+((average-damp square) 10)
+=> 55
+</pre>
+
+<p>Here <code>average-damp</code> takes a function and returns a new one. Nothing in the language treats this as special: procedures are values, they can be passed as arguments and returned as results, and that is all we needed.<a class="footnote_link" id="DOCF2" href="#FOOT2"><sup>2</sup></a></p>
+
+<h5 class="subsubheading">A note on naming</h5>
+
+<p>It is tempting to inline the lambda and skip the name. Resist it. Once <code>average-damp</code> has a name, it is a <em>thing</em> we can think about, reuse for cube roots, and combine with other transformations such as Newton’s method — which, as it turns out, is also a fixed-point search.<a class="footnote_link" id="DOCF3" href="#FOOT3"><sup>3</sup></a></p>
+
+<blockquote class="exercise">
+<p><strong><a id="Exercise-2_002e5"></a>Exercise 2.5:</strong> Show that the golden ratio φ is a fixed point of the transformation <var>x</var> ↦ 1 + 1/<var>x</var>, and use this fact to compute φ by means of the <code>fixed-point</code> procedure.</p>
+</blockquote>
+
+<blockquote class="exercise">
+<p><strong><a id="Exercise-2_002e6"></a>Exercise 2.6:</strong> Modify <code>fixed-point</code> so that it prints the sequence of approximations it generates. Then find a solution to <var>x</var><sup><var>x</var></sup> = 1000 by finding a fixed point of <var>x</var> ↦ log(1000)/log(<var>x</var>). Compare the number of steps this takes with and without average damping.</p>
+</blockquote>
+
+<ul>
+<li><code>fixed-point</code> turns “find the number where <var>f</var> stops moving” into one reusable procedure.</li>
+<li><code>average-damp</code> is a procedure that returns a procedure — the cheapest way to make a non-converging search converge.</li>
+<li>Square roots, φ, and Newton’s method all fall out of these two pieces.</li>
+</ul>
+
+</article>
+
+<div class="footnote">
+<hr>
+<h4 class="footnotes-heading">Footnotes</h4>
+
+<div id="FOOT1"><p><a class="footnote_backlink" href="#DOCF1"><sup>1</sup></a> If you have a calculator handy, put it in radian mode and press the <kbd>cos</kbd> key over and over. Whatever you started with, the display soon settles on the same value.</p></div>
+
+<div id="FOOT2"><p><a class="footnote_backlink" href="#DOCF2"><sup>2</sup></a> Languages that grant procedures these rights — to be named, passed, returned and stored in data structures — are said to treat them as <em>first-class</em> citizens. Lisp has done so since the beginning, and it is a large part of why the language feels so small.</p></div>
+
+<div id="FOOT3"><p><a class="footnote_backlink" href="#DOCF3"><sup>3</sup></a> Newton’s method for a zero of <var>g</var> is a fixed-point search on <var>x</var> ↦ <var>x</var> − <var>g</var>(<var>x</var>)/<var>Dg</var>(<var>x</var>). That is the subject of the next post.</p></div>
+</div>
+
+<nav class="header bottom">
+<p>Next: <a href="#" rel="next">2.4</a>, Prev: <a href="#" rel="prev">2.2</a>, Up: <a href="index.html" rel="up">2026</a> &nbsp; [<a href="index.html">Contents</a>]</p>
+</nav>
+
+</main>
+
+<footer class="site-footer">
+  <p><span class="lambda">λ</span> &nbsp;Built with Haunt · Set in Libertinus &amp; Inconsolata, after the HTML edition of <em>SICP</em></p>
+</footer>
+
+</body>
+</html>

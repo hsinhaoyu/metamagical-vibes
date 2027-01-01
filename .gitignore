@@ -1,0 +1,17 @@
+# Built by `haunt build`
+site/
+
+# Generated parts of the old mock-up (mock/tools, from mock/src)
+mock/fonts/
+mock/css/fonts.css
+mock/*.html
+
+# Local leftovers
+_to_delete/
+.DS_Store
+__pycache__/
+
+# Emacs backups and undo history
+*~
+\#*\#
+.#*
