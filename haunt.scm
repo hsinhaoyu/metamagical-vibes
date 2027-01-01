@@ -9,6 +9,7 @@
   (sicp-theme
    #:tagline "AI non-slop: generative AI used for interesting, meaningful stuff"
    #:author "Hsin-Hao Yu"
+   #:me "https://mastodon.social/@hhyu"    ; lets Mastodon verify this site
    #:intro '((p "Recreational and exploratory vibe coding, vibe mathing, and vibe
 writing about math, physics, programming, and probably other topics.
 The " (a (@ (href "/about.html")) "About page") " explains the idea behind this blog."))

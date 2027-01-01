@@ -45,10 +45,11 @@
 ;;; Settings
 
 (define-record-type <sicp-theme>
-  (make-sicp-theme tagline author intro nav footer post-prefix)
+  (make-sicp-theme tagline author intro nav footer post-prefix me)
   sicp-theme?
   (tagline     theme-tagline)
   (author      theme-author)
+  (me          theme-me)           ; your profile elsewhere, for rel="me"
   (intro       theme-intro)          ; list of SXML nodes, or '()
   (nav         theme-nav)            ; ((label . url) ...)
   (footer      theme-footer)         ; list of SXML nodes
@@ -57,6 +58,7 @@
 (define* (sicp-theme #:key
                      (tagline #f)
                      (author #f)
+                     (me #f)
                      (intro '())
                      (nav '(("Posts" . "/")
                             ("Tags"  . "/tags.html")
@@ -64,7 +66,7 @@
                             ("Feed"  . "/feed.xml")))
                      (footer '("Built with " (a (@ (href "https://dthompson.us/projects/haunt.html")) "Haunt")))
                      (post-prefix "posts"))
-  (make-sicp-theme tagline author intro nav footer post-prefix))
+  (make-sicp-theme tagline author intro nav footer post-prefix me))
 
 
 ;;; SXML helpers
@@ -398,6 +400,7 @@ PATH and IMAGE are addresses within the site, like \"/images/x.jpg\"."
                (as "font") (type "font/woff2") (crossorigin "anonymous")))
       (link (@ (rel "preload") (href "/fonts/libertinus-sans-latin-400-normal.woff2")
                (as "font") (type "font/woff2") (crossorigin "anonymous")))
+      ,@(if (theme-me cfg) `((link (@ (rel "me") (href ,(theme-me cfg))))) '())
       (link (@ (rel "icon") (type "image/png") (href "/images/logo.png")))
       (link (@ (rel "stylesheet") (href "/css/fonts.css")))
       (link (@ (rel "stylesheet") (href "/css/sicp.css")))
