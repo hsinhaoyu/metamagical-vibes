@@ -363,7 +363,27 @@ character just before STR in the paragraph, or #f at its start."
     ((? pair?) (or (has-math? (car node)) (has-math? (cdr node))))
     (_ #f)))
 
-(define* (layout cfg site title body #:key current)
+(define* (social-tags site title #:key path description image image-alt)
+  "Tags that social networks read to build the preview of a shared link.
+PATH and IMAGE are addresses within the site, like \"/images/x.jpg\"."
+  (define (absolute path)
+    (string-append (symbol->string (site-scheme site)) "://" (site-domain site) path))
+  (define (og name content)
+    `(meta (@ (property ,(string-append "og:" name)) (content ,content))))
+  `(,(og "site_name" (site-title site))
+    ,(og "title" (or title (site-title site)))
+    ,(og "type" (if (and path (not (string=? path "/"))) "article" "website"))
+    ,@(if path (list (og "url" (absolute path))) '())
+    ,@(if description
+          `((meta (@ (name "description") (content ,description)))
+            ,(og "description" description))
+          '())
+    ,@(if image (list (og "image" (absolute image))) '())
+    ,@(if (and image image-alt) (list (og "image:alt" image-alt)) '())
+    (meta (@ (name "twitter:card")
+             (content ,(if image "summary_large_image" "summary"))))))
+
+(define* (layout cfg site title body #:key current path description image image-alt)
   `((doctype "html")
     (html (@ (lang "en"))
      (head
@@ -372,6 +392,8 @@ character just before STR in the paragraph, or #f at its start."
       (title ,(if title
                   (string-append title " — " (site-title site))
                   (site-title site)))
+      ,@(social-tags site title #:path path #:description description
+                     #:image image #:image-alt image-alt)
       (link (@ (rel "preload") (href "/fonts/libertinus-serif-latin-400-normal.woff2")
                (as "font") (type "font/woff2") (crossorigin "anonymous")))
       (link (@ (rel "preload") (href "/fonts/libertinus-sans-latin-400-normal.woff2")
@@ -503,12 +525,17 @@ character just before STR in the paragraph, or #f at its start."
     (define (page file title body . opts)
       (serialized-artifact file (apply layout cfg site title body opts) sxml->html))
     (append
-     (list (page "index.html" #f (home-page cfg site sorted) #:current "Posts")
+     (list (page "index.html" #f (home-page cfg site sorted) #:current "Posts"
+                 #:path "/" #:description (theme-tagline cfg))
            (page "tags.html" "Tags" (tags-page cfg site groups) #:current "Tags"))
      (if (null? sorted) '() (map (lambda (post newer older)
             (page (string-append (theme-post-prefix cfg) "/" (site-post-slug site post) ".html")
                   (title-of post)
-                  (post-page cfg site post newer older)))
+                  (post-page cfg site post newer older)
+                  #:path (post-url cfg site post)
+                  #:description (let ((s (post-ref post 'summary))) (and s (smarten s #f)))
+                  #:image (post-ref post 'image)
+                  #:image-alt (post-ref post 'image-alt)))
           sorted
           (cons #f (drop-right sorted 1))
           (append (drop sorted 1) '(#f))))

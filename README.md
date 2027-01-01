@@ -42,6 +42,9 @@ tags: scheme, numerics
 summary: One line shown under the title on the home page (optional).
 dropcap: no          (optional: turn off the drop cap)
 draft: yes           (optional: leave the post out of the site)
+image: /images/x.jpg (optional: preview picture when the post is shared; an
+                     8-bit JPEG or PNG, 1200 x 630 pixels, not WebP or SVG)
+image-alt: A cat.    (optional: describes that picture)
 ---
 
 Text in Markdown.

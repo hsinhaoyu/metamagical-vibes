@@ -2,6 +2,8 @@ title: From Sphere to Saddle
 date: 2027-01-01 12:00
 tags: mathematics, geometry, art
 summary: In Escher's Metamorphosis prints, the pattern changes. Here, the geometry does.
+image: /images/from-sphere-to-saddle-share.jpg
+image-alt: A strip of interlocking bats and angels, cut into two rows. It goes from large red creatures, through black, to small blue ones.
 ---
 
 M. C. Escher was fascinated by non-Euclidean geometry. He drew one motif, interlocking angels and devils, on three kinds of surface: a flat plane, a sphere, and the hyperbolic plane, in *Circle Limit IV* (1960).
